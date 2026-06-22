@@ -1,0 +1,78 @@
+Técnicas de Ordenação: Shell Sort, Heap Sort e Merge Sort
+Aluno: Bernardo Pinho
+
+
+1. SHELL SORT
+
+O Shell Sort é uma melhoria do Insertion Sort. Em vez de comparar
+apenas elementos adjacentes, ele compara elementos com um intervalo
+(gap) entre si. O gap começa grande e vai diminuindo pela metade a
+cada rodada, até chegar a 1, quando o array já está quase ordenado.
+
+Exemplo: [64, 34, 25, 12, 22, 11, 90]
+
+  Gap = 3: compara e troca elementos separados por 3 posições
+    resultado: [12, 22, 11, 64, 34, 25, 90]
+
+  Gap = 1: Insertion Sort no array quase ordenado
+    resultado: [11, 12, 22, 25, 34, 64, 90]
+
+Complexidade:
+  Melhor: O(n log n) | Médio: O(n log² n) | Pior: O(n²) | Espaço: O(1)
+  Não é estável. In-place.
+
+
+2. HEAP SORT
+
+O Heap Sort usa a estrutura Max-Heap, onde o maior elemento fica
+sempre na raiz. O algoritmo funciona em duas fases:
+
+  Fase 1 — constrói um Max-Heap a partir do array desordenado.
+  Fase 2 — troca a raiz (maior elemento) com o último, reduz o
+            heap e aplica o heapify na raiz. Repete até ordenar tudo.
+
+Exemplo: [12, 11, 13, 5, 6, 7]
+
+  Max-Heap: [13, 11, 12, 5, 6, 7]
+  Extrações: 13 -> 12 -> 11 -> 7 -> 6 -> 5
+  Resultado: [5, 6, 7, 11, 12, 13]
+
+Complexidade:
+  Melhor/Médio/Pior: O(n log n) | Espaço: O(1)
+  Não é estável. In-place.
+
+
+3. MERGE SORT
+
+O Merge Sort divide o array ao meio recursivamente até chegar em
+pedaços de 1 elemento, depois os mescla de volta em ordem.
+A mesclagem compara o início de cada metade e coloca o menor
+no resultado, repetindo até os dois lados acabarem.
+
+Exemplo: [38, 27, 43, 3, 9, 82, 10]
+
+  Divisão:
+    [38, 27, 43] e [3, 9, 82, 10]
+    [38] [27,43] e [3,9] [82,10]
+
+  Mesclagem:
+    [27,43] -> [27,38,43]
+    [3,9] e [10,82] -> [3,9,10,82]
+    [27,38,43] + [3,9,10,82] -> [3,9,10,27,38,43,82]
+
+Complexidade:
+  Melhor/Médio/Pior: O(n log n) | Espaço: O(n)
+  É estável. Precisa de memória extra.
+
+
+4. COMPARATIVO
+
+  Algoritmo  | Pior       | Espaço | Estável?
+  -----------+------------+--------+---------
+  Shell Sort | O(n^2)     | O(1)   | Não
+  Heap Sort  | O(n log n) | O(1)   | Não
+  Merge Sort | O(n log n) | O(n)   | Sim
+
+  Shell Sort  -> bom para arrays médios com memória limitada.
+  Heap Sort   -> garante O(n log n) sem usar memória extra.
+  Merge Sort  -> melhor quando estabilidade é necessária.
